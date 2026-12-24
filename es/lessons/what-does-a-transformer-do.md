@@ -26,6 +26,10 @@ Entonces "cansado" mira las palabras anteriores y pregunta cuáles importan. "Ga
 
 Un *transformer* es un [equipo de ayudantes](what-is-a-neural-network.md) construido alrededor de esta idea. Es la T de "GPT". Después de tantas miradas, está listo para adivinar la [siguiente palabra](how-does-ai-write.md).
 
+**¿Dónde está?** Dentro de los asistentes con los que chateas. Cuando le escribes a uno, un transformer lee tus palabras, adivina la siguiente y vuelve a empezar hasta completar la respuesta. Los transformers también pueden ayudar a traducir, a buscar por significado y a convertir una voz en texto.
+
+**¿Cómo se crea uno?** Armas el equipo, con sus perillas apuntando a cualquier lado. Luego [practica](how-does-a-machine-learn.md): escondes la siguiente palabra de un texto, él intenta adivinarla y las perillas giran un poco. Uno muy pequeño puede aprender unas pocas oraciones sencillas en una laptop. Los grandes practican con una cantidad enorme de texto, en muchas computadoras.
+
 Esta oración y su 83% son un ejemplo inventado, para que lo veas en español.
 
 ## Te toca

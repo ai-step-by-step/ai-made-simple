@@ -174,7 +174,11 @@ Think about how we use the two words: "I feel happy", "I feel sad", "a happy end
 
 So "it" looks at the words that came before and asks which ones matter. "Cat" gets 83% of its attention, and the rest get very little. Then "it" takes some information from "cat" and carries it along. Every word in the sentence does the same, many times, and each time the meaning gets clearer.
 
-A *transformer* is a [team of helpers](what-is-a-neural-network.md) built around this idea. It is the T in "GPT". After all that looking, it is ready to guess the [next word](how-does-ai-write.md).`,
+A *transformer* is a [team of helpers](what-is-a-neural-network.md) built around this idea. It is the T in "GPT". After all that looking, it is ready to guess the [next word](how-does-ai-write.md).
+
+**Where is it?** Inside the assistants that you chat with. When you write to one, a transformer reads your words, guesses the next one, and starts again until the answer is complete. Transformers can also help to translate, to search by meaning, and to turn a voice into text.
+
+**How do you make one?** You build the team, with its dials pointing anywhere. Then it [practices](how-does-a-machine-learn.md): you hide the next word of a text, it guesses, and the dials turn a little. A tiny one can learn a few simple sentences on a laptop. The big ones practice with a huge amount of text, on many computers.`,
     body: `## Your turn
 
 Only the last word changes. Who is "it" in each sentence?

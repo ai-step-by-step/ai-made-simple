@@ -444,7 +444,7 @@ Piensa en cómo usamos las dos palabras: "me siento feliz", "me siento triste", 
     src: 'El mapa y los números son reales. Vienen de GPT-2, un modelo de lenguaje pequeño publicado en 2019, y se midieron con las palabras en inglés: *happy*, *sad*, *cat* y las demás. 1.00 es la mayor cercanía posible. [Mira cómo los obtuvimos](../../data/README.md) (en inglés).',
   },
   'what-does-a-transformer-do': {
-    from: '652cdd76b7fc',
+    from: '61a2f4ba36c6',
     title: "¿Qué hace un transformer?",
     strip:
       'Cómic de cuatro viñetas numeradas. La oración es: El gato durmió todo el día porque estaba cansado. 1: la palabra cansado necesita ayuda: ¿quién? 2: mira las otras palabras. 3: gato es la que más importa, con 83%. 4: ahora sabe que se trata del gato.',
@@ -455,6 +455,10 @@ Piensa en cómo usamos las dos palabras: "me siento feliz", "me siento triste", 
 Entonces "cansado" mira las palabras anteriores y pregunta cuáles importan. "Gato" recibe 83% de su atención, y las demás reciben muy poca. Luego "cansado" toma algo de información de "gato" y se la lleva. Cada palabra de la oración hace lo mismo, muchas veces, y cada vez el significado queda más claro.
 
 Un *transformer* es un [equipo de ayudantes](what-is-a-neural-network.md) construido alrededor de esta idea. Es la T de "GPT". Después de tantas miradas, está listo para adivinar la [siguiente palabra](how-does-ai-write.md).
+
+**¿Dónde está?** Dentro de los asistentes con los que chateas. Cuando le escribes a uno, un transformer lee tus palabras, adivina la siguiente y vuelve a empezar hasta completar la respuesta. Los transformers también pueden ayudar a traducir, a buscar por significado y a convertir una voz en texto.
+
+**¿Cómo se crea uno?** Armas el equipo, con sus perillas apuntando a cualquier lado. Luego [practica](how-does-a-machine-learn.md): escondes la siguiente palabra de un texto, él intenta adivinarla y las perillas giran un poco. Uno muy pequeño puede aprender unas pocas oraciones sencillas en una laptop. Los grandes practican con una cantidad enorme de texto, en muchas computadoras.
 
 Esta oración y su 83% son un ejemplo inventado, para que lo veas en español.`,
     body: `## Te toca
