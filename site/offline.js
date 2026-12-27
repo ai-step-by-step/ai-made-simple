@@ -15,9 +15,7 @@ export const manifestName = 'app.webmanifest';
 // The tags of the head. Each language has its own manifest, so the app opens in the language of the page that installed it.
 export const appTags = (up, place) => `<link rel="manifest" href="${up}${place}${manifestName}">
 <link rel="apple-touch-icon" href="${up}icons/icon-180.png">
-<meta name="apple-mobile-web-app-title" content="${NAME}">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1f322c" media="(prefers-color-scheme: dark)">`;
+<meta name="apple-mobile-web-app-title" content="${NAME}">`;
 
 export function manifest(lang, place, about) {
   const up = '../'.repeat(place.split('/').length - 1) || './';

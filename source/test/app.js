@@ -63,6 +63,7 @@ const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascrip
   const marks = f => new Set(Object.values(f)).size;
   ok('has every file', (await count())['ai-made-simple/files'] === marks(files));
 
+  ok('the bar has a color', /^rgb\(/.test(await p.evaluate(() => document.querySelector('meta[name=theme-color]')?.content)));
   // Another site at the same address. Its files must stay.
   await p.evaluate(async () => (await caches.open('ai-for-engineers/files')).put('/other', new Response('x')));
 

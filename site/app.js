@@ -8,6 +8,17 @@
   const root = new URL('.', document.currentScript.src).href;
   const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 
+  // The bar of the phone has the color of the top of the page. In a normal visit the browser chooses it.
+  if (installed) {
+    const bar = document.createElement('meta');
+    bar.name = 'theme-color';
+    const color = e => getComputedStyle(e).backgroundColor;
+    const paint = () => { bar.content = [document.getElementById('top'), document.body].map(color).find(c => c !== 'rgba(0, 0, 0, 0)'); };
+    paint();
+    document.head.append(bar);
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
+  }
+
   // One message at a time, at the bottom of the window.
   const note = document.createElement('div');
   note.className = 'app-note';
