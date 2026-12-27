@@ -84,6 +84,10 @@ export function checkSite(out) {
     const sections = [...text[page].matchAll(/<section id="([^"]+)"(?: data-after="([^"]*)")?/g)];
     sections.forEach(([, , after], i) => { if (after && sections[i - 1]?.[1] !== after) problems.push(`_site/${page}: the game is not after "${after}"`); });
   }
+  for (const page of pages) {
+    const end = text[page].match(/<footer>[\s\S]*<\/footer>/)?.[0] ?? '';
+    for (const to of ['https://github.com/ai-step-by-step/ai-made-simple', 'https://github.com/ai-step-by-step']) if (!end.includes(`href="${to}"`)) problems.push(`_site/${page}: the end of the page has no link to ${to}`);
+  }
   for (const [file, css] of Object.entries(styles)) for (const [, link] of css.matchAll(/url\(["']?([^"')]+)/g)) look(file, link);
   problems.push(...searchProblems(out, text), ...offlineProblems(out, text));
   return problems;

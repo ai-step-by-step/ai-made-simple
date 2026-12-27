@@ -10,7 +10,8 @@ import { checkSite, checkSource, slug as headingId, stopIf } from './check.js';
 import { appTags, manifest, manifestName, writeWorker } from './offline.js';
 import { head, shareImage, sitemap } from './search.js';
 
-const REPO = 'https://github.com/ai-step-by-step/ai-made-simple';
+const ORGANIZATION = 'https://github.com/ai-step-by-step';
+const REPO = `${ORGANIZATION}/ai-made-simple`;
 
 const site = path.dirname(fileURLToPath(import.meta.url));
 const root = path.dirname(site);
@@ -23,8 +24,8 @@ const LESSONS = Object.fromEntries(Object.entries(PLACES).map(([lang, place]) =>
 const PAGES = Object.entries(PLACES).flatMap(([lang, place]) => [`${place}index.html`, ...LESSONS[lang].map(l => `${place}lessons/${l}.html`)]);
 // The words of the page that are not in the Markdown. The scripts have their own.
 const WORDS = {
-  en: { about: 'Complex concepts. Simple explanations.', back: 'Back', pause: 'Pause', next: 'Next', speed: 'Speed', slow: 'Slow', normal: 'Normal', keys: 'You can also use the ← and → keys.', now: 'Now', soundOff: 'Sound: off' },
-  es: { about: 'Conceptos complejos. Explicaciones simples.', back: 'Atrás', pause: 'Pausa', next: 'Siguiente', speed: 'Velocidad', slow: 'Lento', normal: 'Normal', keys: 'También puedes usar las teclas ← y →.', now: 'Ahora', soundOff: 'Sonido: no' },
+  en: { about: 'Complex concepts. Simple explanations.', back: 'Back', pause: 'Pause', next: 'Next', speed: 'Speed', slow: 'Slow', normal: 'Normal', keys: 'You can also use the ← and → keys.', now: 'Now', soundOff: 'Sound: off', repository: 'GitHub repository', organization: 'AI Step by Step organization' },
+  es: { about: 'Conceptos complejos. Explicaciones simples.', back: 'Atrás', pause: 'Pausa', next: 'Siguiente', speed: 'Velocidad', slow: 'Lento', normal: 'Normal', keys: 'También puedes usar las teclas ← y →.', now: 'Ahora', soundOff: 'Sonido: no', repository: 'Repositorio en GitHub', organization: 'Organización AI Step by Step' },
 };
 const copy = (from, to) => fs.cpSync(from, path.join(out, to), { recursive: true });
 
@@ -47,6 +48,9 @@ function mergeDrawing(name) {
 }
 
 const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+// The mark of GitHub, and the end of every page: where its files are, and who makes it.
+const github = icon('M12 .3a12 12 0 0 0-3.8 23.38c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.08-.74.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3');
+const footer = w => `<footer><a href="${REPO}">${github}${w.repository}</a><a href="${ORGANIZATION}">${w.organization}</a></footer>`;
 const player = (name, w) => `<div class="player" id="player">
 ${mergeDrawing(name)}
 <div class="controls" hidden>
@@ -79,7 +83,8 @@ ${head(file, about, PAGES)}
 ${appTags(up, PLACES[lang])}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="${up}style.css"></head><body class="${kind}">
-<main>${html}</main>${[...scripts, 'zoom.js', 'app.js'].map(s => `\n<script src="${up}${s}"></script>`).join('')}
+<main>${html}</main>
+${footer(WORDS[lang])}${[...scripts, 'zoom.js', 'app.js'].map(s => `\n<script src="${up}${s}"></script>`).join('')}
 </body></html>
 `);
 }
@@ -141,7 +146,9 @@ function home(lang) {
     const [x, y, w, h] = i < 12 ? [60 + (r % 2 ? 3 - q : q) * 292, 40 + r * 250, 200, 220] : [420, 730, 300, 320];
     return `<a class="spot" tabindex="-1" aria-hidden="true" href="lessons/${slug}.md" style="left:${x / 12}%;top:${y / 10.7}%;width:${w / 12}%;height:${h / 10.7}%"></a>`;
   }).join('');
-  const html = sections(languages + marked.parse(md)).replace(/<picture>(?:(?!<\/picture>)[\s\S])*path-light[\s\S]*?<\/picture>/, p => `<div class="map">${p}${spots}</div>`);
+  // On the home page, GitHub is also at the top, on the same line as the languages.
+  const top = languages.replace('<p class="langs">', `$&<a class="github" href="${REPO}" title="${WORDS[lang].repository}">${github}GitHub</a>`);
+  const html = sections(top + marked.parse(md)).replace(/<picture>(?:(?!<\/picture>)[\s\S])*path-light[\s\S]*?<\/picture>/, p => `<div class="map">${p}${spots}</div>`);
   write(`${PLACES[lang]}index.html`, { about: WORDS[lang].about, html, kind: 'home', lang });
 }
 

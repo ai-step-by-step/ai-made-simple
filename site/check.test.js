@@ -54,6 +54,7 @@ stops('a lesson has no Spanish version', /es\/lessons\/what-is-rag\.md is missin
 stops('the Spanish index forgets a lesson', /es\/README\.md: the list does not have lessons\/what-is-rag\.md/, c => c.change('es/README.md', '**[¿Qué es RAG?](lessons/what-is-rag.md)**', '**¿Qué es RAG?**'));
 stops('a file is missing in the finished site', /path-light\.svg" does not exist/, c => c.remove('_site/assets/path-light.svg'), 'check.js');
 stops('a finished page uses a file outside _site', /is outside _site/, c => c.change('_site/index.html', 'assets/path-light.svg', '../assets/path-light.svg'), 'check.js');
+stops('a page does not link to its repository', /es\/index\.html: the end of the page has no link to https:\/\/github\.com\/ai-step-by-step\/ai-made-simple/, c => c.change('_site/es/index.html', 'ai-step-by-step/ai-made-simple">', 'ai-step-by-step/other">'), 'check.js');
 
 stops('a lesson has no title for the search engines', /"what-is-rag" has no title in "es"/, c => c.change('site/search.js', "'what-is-rag': '¿Qué es RAG en IA?',", ''));
 stops('two pages have the same title', /has the same title as/, c => c.change('site/search.js', "'what-is-rag': 'What is RAG in AI?'", "'what-is-rag': 'What is a token in AI?'"));
