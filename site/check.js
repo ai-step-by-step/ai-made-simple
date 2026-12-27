@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { offlineProblems } from './offline.js';
 import { LANGS, searchProblems, shareImage, titleProblems } from './search.js';
 
 export const slug = title => title.toLowerCase().replace(/<.*?>|[^\p{L}\p{N}_\s-]/gu, '').trim().replace(/\s+/g, '-');
@@ -84,7 +85,7 @@ export function checkSite(out) {
     sections.forEach(([, , after], i) => { if (after && sections[i - 1]?.[1] !== after) problems.push(`_site/${page}: the game is not after "${after}"`); });
   }
   for (const [file, css] of Object.entries(styles)) for (const [, link] of css.matchAll(/url\(["']?([^"')]+)/g)) look(file, link);
-  problems.push(...searchProblems(out, text));
+  problems.push(...searchProblems(out, text), ...offlineProblems(out, text));
   return problems;
 }
 

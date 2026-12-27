@@ -147,3 +147,7 @@ input:not([type=range]),textarea{font:inherit;color:var(--ink);background:var(--
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .langs{display:flex;gap:10px;justify-content:flex-end;margin:0 0 6px;font-size:19px}.langs>*{padding:2px 14px;border:2.5px solid var(--ink);border-radius:14px;font-weight:400;color:var(--ink);text-decoration:none}.langs b{background:var(--yellow);color:#26262e}
 :lang(es) .wall.empty::after{content:"Ya diste todas las notas."}:lang(es) .desk4.full>div:first-child::after{content:"Va a caer"}
+/* the messages of the installed app */
+.app-note{position:fixed;z-index:9;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:fit-content;max-width:640px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--sheet);border:3px solid var(--ink);border-radius:22px 16px 24px 15px/16px 24px 15px 22px;padding:12px 18px;box-shadow:4px 5px 0 var(--ink)}
+.app-note:empty{display:none}.app-note p{margin:0;flex:1 1 12em}.app-note button:first-of-type{background:var(--yellow);color:#26262e}
+@media print{.app-note{display:none}}

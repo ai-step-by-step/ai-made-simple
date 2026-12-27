@@ -20,10 +20,11 @@ npm test --prefix site             # breaks copies of the site on purpose, to se
 npm start --prefix site            # opens the site at http://127.0.0.1:4173, only for this computer. Ctrl+C stops it
 ```
 
-If the cover changes, make the pictures for sharing again. This one uses the browser of the tests, below.
+If the cover changes, make the pictures for sharing and the ones of the installed app again. They use the browser of the tests, below.
 
 ```sh
 npm run share --prefix source      # assets/share.png and assets/es/share.png, for LinkedIn, WhatsApp and others
+npm run icons --prefix source      # site/icons/, the picture of the installed app
 ```
 
 `generate` only writes the files that changed. If you didn't change anything, it says `0 files written`.
@@ -43,6 +44,7 @@ npm test --prefix source
 | `zoom.js` | the larger view of the drawings, on a phone |
 | `hands.js` | dragging with a mouse and with a finger, and playing only with the keyboard |
 | `desk-game.js` | the whole game of lesson 8 |
+| `app.js` | the installed app: it opens every page without a connection, and changes to a new version |
 | `games.js` | the other games: win, lose, fix it, begin again; computer and phone, light and dark, less movement |
 
 The words that the tests look for are in `source/test/words.js`, one table for each language.
@@ -60,6 +62,8 @@ The words that the tests look for are in `source/test/words.js`, one table for e
 | The drawings of a lesson | `drawings/lessons-1.js` to `lessons-5.js` |
 | The cover, the path of the home page | [drawings/cover.js](drawings/cover.js), [drawings/path.js](drawings/path.js) |
 | The picture for sharing the site | [share.js](share.js) |
+| The picture of the installed app | [icons.js](icons.js) |
+| What the installed app saves, and its messages | `site/offline.js`, `site/sw.js` and `site/app.js`, by hand |
 | The title of each page in search results, the public address of the site | `site/search.js`, by hand |
 | The drawings of the games | [drawings/games.js](drawings/games.js) |
 | The robot, the crayon lines, the colors | [drawings/crayon.js](drawings/crayon.js), [drawings/scene.js](drawings/scene.js) |
@@ -68,6 +72,14 @@ The words that the tests look for are in `source/test/words.js`, one table for e
 | The numbers of GPT-2 | [data/](../data/README.md) |
 
 If you change a number that comes from GPT-2, or the sentence around it, change `data/check_numbers.py` too and run it.
+
+## The installed app
+
+The site can be installed on a phone or a computer: in Safari on an iPhone, with Share and Add to Home Screen; in Chrome, from its menu. The app saves all the pages, in both languages, to read them without a connection. A normal visit to the site saves nothing.
+
+**A new version needs no extra step.** The build writes in `_site/sw.js` a mark of the content of each file. When the site is published, an open app sees that the list changed, downloads only the files that are different, and shows a message with a button to change to the new version. If the reader does nothing, it changes after they close the app.
+
+It works at `https://` addresses and at the local one of `npm start`, but not in a page opened from a folder.
 
 ## Good to know
 

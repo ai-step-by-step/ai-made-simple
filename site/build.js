@@ -7,6 +7,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { marked } from 'marked';
 import { checkSite, checkSource, slug as headingId, stopIf } from './check.js';
+import { appTags, manifest, manifestName, writeWorker } from './offline.js';
 import { head, shareImage, sitemap } from './search.js';
 
 const REPO = 'https://github.com/ai-step-by-step/ai-made-simple';
@@ -75,9 +76,10 @@ function write(file, { about, html, scripts = [], kind, lang = 'en' }) {
   fs.writeFileSync(path.join(out, file), `<!DOCTYPE html>
 <html lang="${lang}"><head><meta charset="utf-8">
 ${head(file, about, PAGES)}
+${appTags(up, PLACES[lang])}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="${up}style.css"></head><body class="${kind}">
-<main>${html}</main>${[...scripts, 'zoom.js'].map(s => `\n<script src="${up}${s}"></script>`).join('')}
+<main>${html}</main>${[...scripts, 'zoom.js', 'app.js'].map(s => `\n<script src="${up}${s}"></script>`).join('')}
 </body></html>
 `);
 }
@@ -149,10 +151,15 @@ for (const [lang, place] of Object.entries(PLACES)) if (LESSONS[lang].length) fs
 copy(path.join(site, 'style.css'), 'style.css');
 copy(path.join(site, 'player.js'), 'player.js');
 copy(path.join(site, 'zoom.js'), 'zoom.js');
+copy(path.join(site, 'app.js'), 'app.js');
 copy(path.join(site, 'fonts'), 'fonts');
+copy(path.join(site, 'icons'), 'icons');
 for (const lang in PLACES) copy(path.join(root, shareImage(lang)), shareImage(lang));
 fs.writeFileSync(path.join(out, 'sitemap.xml'), sitemap(PAGES));
 for (const lang in PLACES) home(lang);
 for (const lang in PLACES) LESSONS[lang].forEach(slug => lesson(slug, lang));
+for (const [lang, place] of Object.entries(PLACES)) fs.writeFileSync(path.join(out, place, manifestName), manifest(lang, place, WORDS[lang].about));
+// After every other file, because it lists them.
+writeWorker(out);
 stopIf(checkSite(out));
 console.log(`Built the home page and ${LESSONS.en.length} lessons in _site, in English and in Spanish. No problems found`);

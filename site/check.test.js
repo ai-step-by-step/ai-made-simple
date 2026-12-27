@@ -63,6 +63,21 @@ stops('a page has no canonical address', /_site\/index\.html: needs one canonica
 stops('a translation does not link back', /es\/index\.html does not link back to it/, c => c.change('_site/es/index.html', 'hreflang="en"', 'hreflang="fr"'), 'check.js');
 stops('a page cannot be shared well', /the tag "og:image" is missing/, c => c.change('_site/es/index.html', 'property="og:image"', 'property="og:picture"'), 'check.js');
 
+stops('a file changed after the list of the installed app', /_site\/sw\.js: its list is not the one/, c => c.change('_site/style.css', '/* the game */', '/* a game */'), 'check.js');
+stops('a page has no manifest', /_site\/es\/index\.html: needs a link to its app\.webmanifest/, c => c.change('_site/es/index.html', 'rel="manifest"', 'rel="other"'), 'check.js');
+stops('a picture of the installed app is missing', /icons\/icon-192\.png is missing/, c => c.remove('site/icons/icon-192.png'));
+
+test('a build without changes is not a new version of the app, and a change is', () => withSite(copy => {
+  const worker = () => fs.readFileSync(path.join(copy, '_site', 'sw.js'), 'utf8');
+  const build = () => assert.equal(spawnSync(process.execPath, [path.join(copy, 'site', 'build.js')]).status, 0);
+  const before = worker();
+  build();
+  assert.equal(worker(), before);
+  fs.appendFileSync(path.join(copy, 'site', 'style.css'), '/* new */');
+  build();
+  assert.notEqual(worker(), before);
+}));
+
 // A finished copy of the site, for the tests that look at the pages themselves.
 async function withSite(look) {
   const copy = fs.mkdtempSync(path.join(os.tmpdir(), 'ai-made-simple-'));
@@ -79,6 +94,8 @@ test('the pages only use relative paths to their own files, so they also open fr
   assert.ok(files.length > 14);
   for (const file of files) {
     const text = fs.readFileSync(path.join(copy, '_site', file), 'utf8');
+    // The worker of the installed app is the only one that downloads, and app.js does not start it from a folder.
+    if (file === 'sw.js') continue;
     if (file.endsWith('.js')) { assert.doesNotMatch(text, /\bfetch\(|XMLHttpRequest|^import /m, `${file} loads something that a browser blocks from a folder`); continue; }
     if (file.endsWith('.html')) assert.doesNotMatch(text, /<script[^>]*type="module"/, `${file} uses a module, and a browser blocks it from a folder`);
     const used = file.endsWith('.css') ? /url\(["']?([^"')]+)/g : /<(?:link|script|img|source)\b[^>]*? (?:src|srcset|href)="([^"]*)"/g;
